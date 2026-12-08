@@ -1,0 +1,1056 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="影音行銷企劃、影片剪輯、攝影與視覺創作個人作品集">
+<title>CHRIS | 影音行銷與視覺創作者</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================
+   01. 全站基本設定
+========================= */
+:root {
+  --bg: #101211;
+  --bg-light: #181c19;
+  --card: #1c211e;
+  --text: #f3f1eb;
+  --muted: #a4aaa3;
+  --accent: #c6aa78;
+  --border: rgba(255,255,255,.10);
+  --container: 1120px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', 'Noto Sans TC', sans-serif;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(90%, var(--container));
+  margin: auto;
+}
+
+section {
+  padding: 100px 0;
+}
+
+.section-label {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(30px, 5vw, 43px);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+
+.section-desc {
+  color: var(--muted);
+  max-width: 620px;
+  font-size: 15px;
+}
+
+/* =========================
+   02. 導覽列
+========================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(16,18,17,.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  max-width: var(--container);
+  width: 90%;
+  margin: auto;
+  height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.menu-btn {
+  display: none;
+  color: var(--text);
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* =========================
+   03. Hero 首頁
+========================= */
+.hero {
+  min-height: 750px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 80% 40%, rgba(198,170,120,.12), transparent 50%),
+    linear-gradient(135deg,#101211,#191e1a);
+  padding-top: 100px;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.hero-tag {
+  display: inline-block;
+  border: 1px solid rgba(198,170,120,.5);
+  color: var(--accent);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 7vw, 76px);
+  line-height: 1.25;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero-en {
+  font-size: 17px;
+  letter-spacing: 5px;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.hero-desc {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 600px;
+  margin-bottom: 35px;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #171814;
+}
+
+.btn-primary:hover {
+  background: #dfc69a;
+}
+
+.btn-outline {
+  color: var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: #171814;
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 35px;
+  left: 5%;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   04. About 關於我
+========================= */
+.about {
+  background: var(--bg-light);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: start;
+  margin-top: 40px;
+}
+
+.about-text p {
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.about-highlight {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.skill-group {
+  margin-bottom: 30px;
+}
+
+.skill-group h3 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tags span {
+  padding: 7px 15px;
+  background: rgba(198,170,120,.09);
+  border: 1px solid rgba(198,170,120,.25);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+/* =========================
+   05. Video 影音作品
+========================= */
+.video-section {
+  background: var(--bg);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 30px;
+  margin-top: 45px;
+}
+
+.video-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(198,170,120,.5);
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #080908;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: none;
+  inset: 0;
+}
+
+.video-info {
+  padding: 25px;
+}
+
+.video-info h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.video-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.video-stats {
+  padding: 12px;
+  background: rgba(198,170,120,.07);
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.video-stats strong {
+  color: var(--accent);
+}
+
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-tags span {
+  font-size: 11px;
+  padding: 4px 10px;
+  background: #303630;
+  color: #d4d8d2;
+  border-radius: 3px;
+}
+
+/* =========================
+   06. Photography 攝影作品
+========================= */
+.photo-section {
+  background: var(--bg-light);
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 18px;
+  margin-top: 45px;
+}
+
+.photo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.photo-card:hover img {
+  transform: scale(1.08);
+}
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%,rgba(0,0,0,.85));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+  opacity: 0;
+  transition: .3s;
+}
+
+.photo-card:hover .photo-overlay {
+  opacity: 1;
+}
+
+.photo-overlay h3 {
+  font-size: 16px;
+}
+
+.photo-overlay p {
+  font-size: 12px;
+  color: #ddd;
+}
+
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.95);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+/* =========================
+   07. Contact 聯絡方式
+========================= */
+.contact-section {
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(198,170,120,.10),transparent 60%),
+    var(--bg);
+  text-align: center;
+}
+
+.contact-section .section-desc {
+  margin: auto;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.contact-links a {
+  padding: 12px 22px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.contact-links a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* =========================
+   08. Footer
+========================= */
+footer {
+  padding: 25px 5%;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer span {
+  color: var(--accent);
+}
+
+/* =========================
+   09. RWD 手機版
+========================= */
+@media(max-width:768px) {
+  section {
+    padding: 75px 0;
+  }
+
+  .nav-inner {
+    height: 65px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: #181c19;
+    flex-direction: column;
+    padding: 25px 5%;
+    gap: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 680px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+  }
+
+  .photo-overlay {
+    opacity: 1;
+    padding: 10px;
+  }
+
+  .photo-overlay h3 {
+    font-size: 13px;
+  }
+
+  .photo-overlay p {
+    font-size: 10px;
+  }
+
+  .contact-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media(max-width:380px) {
+  .hero h1 {
+    font-size: 35px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION 導覽列
+========================= -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">CHRIS.</a>
+
+    <button class="menu-btn" id="menuBtn"
+      aria-label="開啟導覽選單"
+      aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">首頁</a></li>
+      <li><a href="#about">關於我</a></li>
+      <li><a href="#video">影音作品</a></li>
+      <li><a href="#photography">攝影作品</a></li>
+      <li><a href="#contact">聯絡我</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- =========================
+     HERO 首頁 Banner
+========================= -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="hero-tag">
+        VIDEO MARKETING · VISUAL CREATIVE
+      </div>
+
+      <h1>
+        影音行銷與<br>
+        <span>視覺創作者</span>
+      </h1>
+
+      <div class="hero-en">
+        CHRIS / VIDEO CREATOR
+      </div>
+
+      <p class="hero-desc">
+        從創意企劃、腳本發想到影片剪輯與視覺呈現，
+        將想法轉化為具有故事性與吸引力的影音內容。
+        持續探索影像的可能性，創造更有價值的視覺作品。
+      </p>
+
+      <div class="btn-group">
+        <a href="#video" class="btn btn-primary">觀看作品 ↗</a>
+        <a href="#contact" class="btn btn-outline">聯繫我</a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    CREATIVE · STORYTELLING · MARKETING
+  </div>
+</section>
+
+
+<!-- =========================
+     ABOUT 關於我
+========================= -->
+<section class="about" id="about">
+  <div class="container">
+
+    <div class="section-label">01 / ABOUT ME</div>
+    <h2 class="section-title">關於我</h2>
+
+    <div class="about-grid">
+
+      <div class="about-text">
+        <p>
+          你好，我是 <span class="about-highlight">Chris</span>。
+          一位對影像創作、影音行銷及數位內容充滿熱情的創作者。
+        </p>
+
+        <p>
+          透過影音行銷班的學習，接觸影片企劃、
+          影像拍攝、剪輯後製與數位行銷等領域，
+          逐步累積從創意發想到作品完成的實務能力。
+        </p>
+
+        <p>
+          希望將影像美感與行銷思維結合，
+          製作能夠傳達品牌理念、吸引觀眾目光，
+          並創造溝通價值的影音內容。
+        </p>
+
+        <p class="about-highlight">
+          OPEN TO WORK ｜ 歡迎影音與數位行銷相關合作機會。
+        </p>
+      </div>
+
+      <div>
+
+        <div class="skill-group">
+          <h3>影音剪輯與後製</h3>
+          <div class="skill-tags">
+            <span>Premiere Pro</span>
+            <span>Final Cut Pro</span>
+            <span>影片剪輯</span>
+            <span>影音後製</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>企劃與行銷</h3>
+          <div class="skill-tags">
+            <span>影音企劃</span>
+            <span>腳本撰寫</span>
+            <span>社群行銷</span>
+            <span>文案撰寫</span>
+            <span>內容策略</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>攝影與視覺設計</h3>
+          <div class="skill-tags">
+            <span>數位攝影</span>
+            <span>Photoshop</span>
+            <span>Lightroom</span>
+            <span>視覺構圖</span>
+            <span>影像調色</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     VIDEO 影音作品集
+========================= -->
+<section class="video-section" id="video">
+  <div class="container">
+
+    <div class="section-label">02 / VIDEO PROJECTS</div>
+    <h2 class="section-title">影音作品集</h2>
+
+    <p class="section-desc">
+      透過影像說故事，結合影音剪輯與內容企劃，
+      展現創意執行與視覺表達能力。
+    </p>
+
+    <div class="video-grid">
+
+      <!-- 影片作品 01 -->
+      <article class="video-card">
+
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/78j5Mc5z-Rs"
+            title="Chris 影音作品一"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+        </div>
+
+        <div class="video-info">
+          <h3>影音作品 01｜影片創作</h3>
+
+          <p>
+            作品介紹：請在此填入影片的主題、
+            拍攝理念、企劃構想及剪輯特色。
+          </p>
+
+          <div class="video-stats">
+            <strong>行銷觀察：</strong>
+            請填入實際觀看數、曝光數、
+            互動率或作品目標；尚未有數據可填寫企劃目標。
+          </div>
+
+          <div class="tool-tags">
+            <span>Premiere Pro</span>
+            <span>影片剪輯</span>
+            <span>影音企劃</span>
+          </div>
+        </div>
+
+      </article>
+
+
+      <!-- 影片作品 02 -->
+      <article class="video-card">
+
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/TE9QP2C0oW0"
+            title="Chris 影音作品二"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+        </div>
+
+        <div class="video-info">
+          <h3>影音作品 02｜影像製作</h3>
+
+          <p>
+            作品介紹：請在此填入影片內容、
+            創作方向、受眾設定與視覺表現。
+          </p>
+
+          <div class="video-stats">
+            <strong>行銷觀察：</strong>
+            請填入實際成效或影片希望達成的
+            傳播目標，呈現行銷思考。
+          </div>
+
+          <div class="tool-tags">
+            <span>Premiere Pro</span>
+            <span>影像後製</span>
+            <span>內容創作</span>
+          </div>
+        </div>
+
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     PHOTOGRAPHY 攝影作品
+========================= -->
+<section class="photo-section" id="photography">
+  <div class="container">
+
+    <div class="section-label">03 / PHOTOGRAPHY</div>
+    <h2 class="section-title">攝影與視覺作品</h2>
+
+    <p class="section-desc">
+      用鏡頭記錄生活，以構圖、光線與色彩，
+      呈現每一個畫面背後的視覺故事。
+    </p>
+
+    <div class="photo-grid">
+
+      <!-- 照片 01 -->
+      <div class="photo-card"
+           data-caption="攝影作品 01">
+        <img src="images/photo01.jpg"
+             alt="攝影作品01"
+             loading="lazy">
+        <div class="photo-overlay">
+          <h3>攝影作品 01</h3>
+          <p>主題與攝影概念介紹</p>
+        </div>
+      </div>
+
+      <!-- 照片 02 -->
+      <div class="photo-card"
+           data-caption="攝影作品 02">
+        <img src="images/photo02.jpg"
+             alt="攝影作品02"
+             loading="lazy">
+        <div class="photo-overlay">
+          <h3>攝影作品 02</h3>
+          <p>主題與攝影概念介紹</p>
+        </div>
+      </div>
+
+      <!-- 照片 03 -->
+      <div class="photo-card"
+           data-caption="攝影作品 03">
+        <img src="images/photo03.jpg"
+             alt="攝影作品03"
+             loading="lazy">
+        <div class="photo-overlay">
+          <h3>攝影作品 03</h3>
+          <p>主題與攝影概念介紹</p>
+        </div>
+      </div>
+
+      <!-- 照片 04 -->
+      <div class="photo-card"
+           data-caption="攝影作品 04">
+        <img src="images/photo04.jpg"
+             alt="攝影作品04"
+             loading="lazy">
+        <div class="photo-overlay">
+          <h3>攝影作品 04</h3>
+          <p>主題與攝影概念介紹</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     LIGHTBOX 照片放大效果
+========================= -->
+<div class="lightbox" id="lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="照片放大檢視">
+
+  <button class="lightbox-close"
+          id="lightboxClose"
+          aria-label="關閉照片">×</button>
+
+  <img src="" alt="放大攝影作品" id="lightboxImg">
+
+</div>
+
+
+<!-- =========================
+     CONTACT 聯絡方式
+========================= -->
+<section class="contact-section" id="contact">
+  <div class="container">
+
+    <div class="section-label">04 / CONTACT</div>
+
+    <h2 class="section-title">
+      LET'S WORK TOGETHER.
+    </h2>
+
+    <p class="section-desc">
+      對影音創作、品牌行銷與視覺內容充滿熱情。
+      如果你正在尋找影音企劃、影片剪輯或社群影音人才，
+      歡迎與我聯繫。
+    </p>
+
+    <div class="contact-links">
+
+      <!-- 請替換成自己的 Email -->
+      <a href="mailto:yourmail@example.com">
+        ✉ Email 聯絡我
+      </a>
+
+      <!-- 請替換成自己的電話 -->
+      <a href="tel:+886900000000">
+        ☎ Phone
+      </a>
+
+      <!-- 請替換成自己的 LinkedIn -->
+      <a href="https://www.linkedin.com/"
+         target="_blank"
+         rel="noopener noreferrer">
+        LinkedIn ↗
+      </a>
+
+      <!-- YouTube 頻道 -->
+      <a href="https://www.youtube.com/"
+         target="_blank"
+         rel="noopener noreferrer">
+        YouTube ↗
+      </a>
+
+      <!-- GitHub 個人頁面 -->
+      <a href="https://github.com/"
+         target="_blank"
+         rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+<footer>
+  <div>© 2026 <span>CHRIS.</span> All Rights Reserved.</div>
+  <div>VIDEO MARKETING · VISUAL CREATIVE</div>
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT 功能
+========================= -->
+<script>
+
+// 手機版導覽選單
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('active');
+  menuBtn.setAttribute('aria-expanded', isOpen);
+  menuBtn.textContent = isOpen ? '×' : '☰';
+});
+
+// 點擊導覽連結後關閉手機選單
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  });
+});
+
+// 照片 Lightbox 放大功能
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxClose = document.getElementById('lightboxClose');
+
+// 點擊照片開啟
+document.querySelectorAll('.photo-card img').forEach(img => {
+  img.addEventListener('click', () => {
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    lightboxClose.focus();
+  });
+});
+
+// 關閉 Lightbox
+function closeLightbox() {
+  lightbox.classList.remove('active');
+  lightboxImg.src = '';
+  document.body.style.overflow = '';
+}
+
+lightboxClose.addEventListener('click', closeLightbox);
+
+// 點擊背景關閉
+lightbox.addEventListener('click', event => {
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+// ESC 鍵關閉
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && lightbox.classList.contains('active')) {
+    closeLightbox();
+  }
+});
+
+</script>
+
+</body>
+</html>
